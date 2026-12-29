@@ -1,0 +1,111 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  provenance:
+    uses: Tantrh/.github/.github/workflows/reusable-provenance.yml@ffc26e74fa6d570e52529342db88d10bce91585e # reusable-provenance
+    with:
+      run_cargo_deny: false
+
+  validate-manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Validate POSIX installer syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          sh -n install.sh
+          echo "OK: install.sh POSIX syntax valid"
+
+      - name: Validate PowerShell scripts and Chocolatey XML manifests
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $scripts = @('install.ps1') + (Get-ChildItem -Path 'chocolatey' -Recurse -Filter 'chocolateyinstall.ps1' | ForEach-Object { $_.FullName })
+          foreach ($s in $scripts) {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $s), [ref]$tokens, [ref]$errors) | Out-Null
+            if ($errors -and $errors.Count -gt 0) {
+              Write-Error "PowerShell syntax error in ${s}: $($errors | Out-String)"
+              exit 1
+            }
+            Write-Host "OK: $s syntax valid"
+          }
+          $nuspecs = Get-ChildItem -Path 'chocolatey' -Recurse -Filter '*.nuspec'
+          foreach ($n in $nuspecs) {
+            [xml](Get-Content -Raw -Path $n.FullName) | Out-Null
+            Write-Host "OK: $($n.FullName) XML valid"
+          }
+
+      - name: Verify 7-package completeness and parity
+        shell: sh
+        run: |
+          set -eu
+          failed=0
+
+          for pkg in sharbh shulni prangri mandrh srx-gateway srx-hub cagebench; do
+            if [ ! -f "nix/${pkg}.nix" ]; then
+              echo "ERROR: missing nix/${pkg}.nix"
+              failed=1
+            fi
+            if ! grep -Fq "./nix/${pkg}.nix" flake.nix; then
+              echo "ERROR: flake.nix missing reference to ./nix/${pkg}.nix"
+              failed=1
+            fi
+            for f in "aur/${pkg}-bin/PKGBUILD" "aur/${pkg}-bin/.SRCINFO" "chocolatey/${pkg}/${pkg}.nuspec" "chocolatey/${pkg}/tools/chocolateyinstall.ps1"; do
+              if [ ! -f "$f" ]; then
+                echo "ERROR: missing $f"
+                failed=1
+              fi
+            done
+          done
+
+          for entry in \
+            "Sharbh:Tantrh.Sharbh" \
+            "Shulni:Tantrh.Shulni" \
+            "Prangri:Tantrh.Prangri" \
+            "Mandrh:Tantrh.Mandrh" \
+            "SrxGateway:Tantrh.SrxGateway" \
+            "SrxHub:Tantrh.SrxHub" \
+            "Cagebench:Tantrh.Cagebench"; do
+            dir="${entry%%:*}"
+            id="${entry##*:}"
+            manifest="winget/manifests/t/Tantrh/${dir}/0.0.1/${id}.yaml"
+            if [ ! -f "$manifest" ]; then
+              echo "ERROR: missing WinGet singleton manifest $manifest"
+              failed=1
+            else
+              if ! grep -Fq "ManifestType: singleton" "$manifest" || ! grep -Fq "ManifestVersion: 1.6.0" "$manifest"; then
+                echo "ERROR: $manifest missing singleton v1.6.0 header"
+                failed=1
+              fi
+            fi
+          done
+
+          for principal in sharbh shulni prangri mandrh gateway hub cagebench; do
+            if ! grep -Fq "sarvex@${principal}" .srx/allowed_signers; then
+              echo "ERROR: .srx/allowed_signers missing sarvex@${principal}"
+              failed=1
+            fi
+          done
+
+          if [ "$failed" -ne 0 ]; then
+            exit 1
+          fi
+          echo "OK: all 7 packages, WinGet singleton manifests, and SSHSIG principals present"

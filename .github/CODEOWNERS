@@ -1,0 +1,17 @@
+# Path-locked governance, licensing, and package manifest owners.
+* @sarvex
+/.github/ @sarvex
+/nix/ @sarvex
+/winget/ @sarvex
+/aur/ @sarvex
+/chocolatey/ @sarvex
+/flake.nix @sarvex
+/install.sh @sarvex
+/install.ps1 @sarvex
+/LICENSE @sarvex
+/NOTICE @sarvex
+/DCO @sarvex
+/TRADEMARKS.md @sarvex
+/REUSE.toml @sarvex
+/SECURITY.md @sarvex
+/.srx/allowed_signers @sarvex

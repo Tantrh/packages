@@ -25,10 +25,22 @@ nix run github:Tantrh/packages#cagebench -- --version
 POSIX (`macOS` and `Linux`, verifies SHA-256 and OpenSSH `SSHSIG`):
 
 ```sh
+curl -fsSL https://sharbh.dev/install.sh | sh -s -- --tool sharbh
+```
+
+Mirror URL:
+
+```sh
 curl -fsSL https://raw.githubusercontent.com/Tantrh/packages/main/install.sh | sh -s -- --tool sharbh
 ```
 
 Windows PowerShell (`5.1+` and `7+`, verifies SHA-256 and OpenSSH `SSHSIG`):
+
+```powershell
+iwr -useb https://sharbh.dev/install.ps1 | iex
+```
+
+Mirror URL:
 
 ```powershell
 iwr -useb https://raw.githubusercontent.com/Tantrh/packages/main/install.ps1 | iex
@@ -36,12 +48,15 @@ iwr -useb https://raw.githubusercontent.com/Tantrh/packages/main/install.ps1 | i
 
 Pass `--tool all` to install every tool in one command.
 
-## Package Managers
+## All `0.0.1` Distribution Channels
 
-| Ecosystem | Path |
+| Channel | Source |
 | :--- | :--- |
+| Homebrew (`macOS` and `Linux`) | [`Tantrh/homebrew-tap`](https://github.com/Tantrh/homebrew-tap) |
+| Scoop (`Windows`) | [`Tantrh/scoop-bucket`](https://github.com/Tantrh/scoop-bucket) |
+| Container images (`OCI`, multi-arch) | `ghcr.io/tantrh/<repo>:0.0.1` |
 | Nix Flake | `flake.nix`, `nix/<pkg>.nix` |
-| WinGet (`v1.6.0`) | `winget/manifests/t/Tantrh/<Name>/<version>/` |
+| WinGet (`v1.6.0` singleton) | `winget/manifests/t/Tantrh/<Name>/<version>/` |
 | AUR (`-bin`) | `aur/<pkg>-bin/{PKGBUILD,.SRCINFO}` |
 | Chocolatey | `chocolatey/<pkg>/{<pkg>.nuspec,tools/chocolateyinstall.ps1}` |
 
