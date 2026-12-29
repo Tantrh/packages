@@ -1,0 +1,27 @@
+PackageIdentifier: Tantrh.Mandrh
+PackageVersion: 0.0.1
+PackageLocale: en-US
+Publisher: Tantrh
+PackageName: Mandrh
+PackageUrl: https://mandrh.dev
+License: Apache-2.0
+ShortDescription: Mandrh capability-isolated Agentic Operating System lifecycle CLI
+Installers:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+      - RelativeFilePath: bin/mn.exe
+        PortableCommandAlias: mn
+    InstallerUrl: https://github.com/Tantrh/mandrh/releases/download/v0.0.1-r1/mandrh-v0.0.1-x86_64-pc-windows-msvc.zip
+    InstallerSha256: A4CB115CF2B190F4DBD5D3EF668ADF9D43E9A80B6122D3CA2223322554AA6071
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+      - RelativeFilePath: bin/mn.exe
+        PortableCommandAlias: mn
+    InstallerUrl: https://github.com/Tantrh/mandrh/releases/download/v0.0.1-r1/mandrh-v0.0.1-aarch64-pc-windows-msvc.zip
+    InstallerSha256: 11E188C788D0F70AC9BED9E05A888FE87AF80A2D40884E900E1649B695D34535
+ManifestType: singleton
+ManifestVersion: 1.6.0

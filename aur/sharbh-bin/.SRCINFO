@@ -1,0 +1,16 @@
+pkgbase = sharbh-bin
+	pkgdesc = Modular pure-Rust Agentic Development Environment (CLI and TUI)
+	pkgver = 0.0.1
+	pkgrel = 1
+	url = https://sharbh.dev
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	provides = sharbh
+	conflicts = sharbh
+	source_x86_64 = https://github.com/Tantrh/sharbh/releases/download/v0.0.1-r6/sharbh-cli-v0.0.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = 9ddc1084d097f22558da0dd964e225a10d7580634f3f50ed2f43dab12643fb06
+	source_aarch64 = https://github.com/Tantrh/sharbh/releases/download/v0.0.1-r6/sharbh-cli-v0.0.1-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = bbc23bef2432e864b9f8490e2a6376a47f661943707a1742431031ce24e9f930
+
+pkgname = sharbh-bin

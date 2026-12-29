@@ -1,0 +1,21 @@
+PackageIdentifier: Tantrh.Sharbh
+PackageVersion: 0.0.1
+PackageLocale: en-US
+Publisher: Tantrh
+PackageName: Sharbh
+PackageUrl: https://sharbh.dev
+License: Apache-2.0
+ShortDescription: Modular pure-Rust Agentic Development Environment (CLI and TUI)
+Installers:
+  - Architecture: x64
+    InstallerType: wix
+    Scope: user
+    InstallerUrl: https://github.com/Tantrh/sharbh/releases/download/v0.0.1-r6/sharbh-v0.0.1-x86_64-pc-windows-msvc.msi
+    InstallerSha256: 0C73AED6D113757DD91E924DA52895BC2FF23E2E47E8B754007895B6457D6AE7
+  - Architecture: arm64
+    InstallerType: wix
+    Scope: user
+    InstallerUrl: https://github.com/Tantrh/sharbh/releases/download/v0.0.1-r6/sharbh-v0.0.1-aarch64-pc-windows-msvc.msi
+    InstallerSha256: 79F4BFECD0F7F745FAFA6D87198A6D045128520141A8723E9941B588B0C49902
+ManifestType: singleton
+ManifestVersion: 1.6.0

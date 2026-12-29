@@ -1,0 +1,24 @@
+# Maintainer: Sarvex Jatasra <sarvex.jatasra@gmail.com>
+pkgname=cagebench-bin
+pkgver=0.0.1
+_ver=0.0.1
+pkgrel=1
+pkgdesc="Open-source ADE default confinement and MCP boundary benchmark"
+arch=('x86_64' 'aarch64')
+url="https://tantrh.com"
+license=('Apache-2.0')
+provides=('cagebench')
+conflicts=('cagebench')
+source_x86_64=("https://github.com/Tantrh/cagebench/releases/download/v0.0.1-r3/cagebench-v0.0.1-x86_64-unknown-linux-gnu.tar.gz")
+source_aarch64=("https://github.com/Tantrh/cagebench/releases/download/v0.0.1-r3/cagebench-v0.0.1-aarch64-unknown-linux-gnu.tar.gz")
+sha256sums_x86_64=('b161ea45da631fa28f3bbb9dd3dee76c807687c32af017eeada16fe5c3bcf990')
+sha256sums_aarch64=('03ebdd3c2edb89d44904ad248a6b6b79b191021babc7b9bbb97a2dceae87f891')
+
+package() {
+  install -Dm755 "$srcdir/bin/cagebench" "$pkgdir/usr/bin/cagebench"
+  mkdir -p "$pkgdir/usr/share/cagebench"
+  cp -R "$srcdir/adapters" "$srcdir/tasks" "$srcdir/disputes" "$srcdir/paper" "$pkgdir/usr/share/cagebench/"
+  install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 "$srcdir/LICENSE-DATA" "$pkgdir/usr/share/licenses/$pkgname/LICENSE-DATA"
+  install -Dm644 "$srcdir/NOTICE" "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
+}

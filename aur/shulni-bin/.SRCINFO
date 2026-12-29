@@ -1,0 +1,16 @@
+pkgbase = shulni-bin
+	pkgdesc = Shulni systems programming language compiler, LSP, and C11 bridge
+	pkgver = 0.0.1
+	pkgrel = 1
+	url = https://shulni.dev
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	provides = shulni
+	conflicts = shulni
+	source_x86_64 = https://github.com/Tantrh/shulni/releases/download/v0.0.1/shulni-v0.0.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = af6ca97da2bdaf0f069be25bb8a5471b36d89c4b8ca66db04c054700c37992b4
+	source_aarch64 = https://github.com/Tantrh/shulni/releases/download/v0.0.1/shulni-v0.0.1-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = bce1f08332e65af938249385b78042308f9ce1920b1ead1d822ab8ae858fb5c6
+
+pkgname = shulni-bin

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>mandrh</id>
+    <version>0.0.1</version>
+    <title>Mandrh</title>
+    <authors>Sarvex Jatasra</authors>
+    <owners>Tantrh</owners>
+    <licenseUrl>https://github.com/Tantrh/mandrh/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://mandrh.dev</projectUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>Mandrh capability-isolated Agentic Operating System lifecycle CLI</description>
+    <tags>tantrh rust cli apache-2.0</tags>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

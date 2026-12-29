@@ -1,0 +1,39 @@
+PackageIdentifier: Tantrh.Shulni
+PackageVersion: 0.0.1
+PackageLocale: en-US
+Publisher: Tantrh
+PackageName: Shulni
+PackageUrl: https://shulni.dev
+License: Apache-2.0
+ShortDescription: Shulni systems programming language compiler, LSP, and C11 bridge
+Installers:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+      - RelativeFilePath: srx-sn.exe
+        PortableCommandAlias: srx-sn
+      - RelativeFilePath: sn-lsp.exe
+        PortableCommandAlias: sn-lsp
+      - RelativeFilePath: sn-bridge.exe
+        PortableCommandAlias: sn-bridge
+      - RelativeFilePath: sn-reg.exe
+        PortableCommandAlias: sn-reg
+    InstallerUrl: https://github.com/Tantrh/shulni/releases/download/v0.0.1/shulni-v0.0.1-x86_64-pc-windows-msvc.zip
+    InstallerSha256: 1D52041AC5F86141426B75076D37DCD4878156E99CE802CA0655B8A9EF894E36
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+      - RelativeFilePath: srx-sn.exe
+        PortableCommandAlias: srx-sn
+      - RelativeFilePath: sn-lsp.exe
+        PortableCommandAlias: sn-lsp
+      - RelativeFilePath: sn-bridge.exe
+        PortableCommandAlias: sn-bridge
+      - RelativeFilePath: sn-reg.exe
+        PortableCommandAlias: sn-reg
+    InstallerUrl: https://github.com/Tantrh/shulni/releases/download/v0.0.1/shulni-v0.0.1-aarch64-pc-windows-msvc.zip
+    InstallerSha256: 30AE885A9278B71B8433F274CA5D443603D510897D84231B8DF538699236701C
+ManifestType: singleton
+ManifestVersion: 1.6.0

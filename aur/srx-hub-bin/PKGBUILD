@@ -1,0 +1,21 @@
+# Maintainer: Sarvex Jatasra <sarvex.jatasra@gmail.com>
+pkgname=srx-hub-bin
+pkgver=0.0.1
+_ver=0.0.1
+pkgrel=1
+pkgdesc="Static TUF and DSSE signed catalog tool for Sharbh Hub"
+arch=('x86_64' 'aarch64')
+url="https://hub.sharbh.dev"
+license=('Apache-2.0')
+provides=('srx-hub')
+conflicts=('srx-hub')
+source_x86_64=("https://github.com/Tantrh/hub/releases/download/v0.0.1-r2/hub-v0.0.1-x86_64-unknown-linux-gnu.tar.gz")
+source_aarch64=("https://github.com/Tantrh/hub/releases/download/v0.0.1-r2/hub-v0.0.1-aarch64-unknown-linux-gnu.tar.gz")
+sha256sums_x86_64=('30d7ea87f329e9d9e5683ee1318a530a99fc2e7f920c7ffff2712501664c414a')
+sha256sums_aarch64=('2b91ba59d368acffde3abf4e82854ee6f94145754be7341a227a12b877665ff8')
+
+package() {
+  install -Dm755 "$srcdir/bin/srx-hub" "$pkgdir/usr/bin/srx-hub"
+  install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 "$srcdir/NOTICE" "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
+}

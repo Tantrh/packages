@@ -1,0 +1,16 @@
+pkgbase = cagebench-bin
+	pkgdesc = Open-source ADE default confinement and MCP boundary benchmark
+	pkgver = 0.0.1
+	pkgrel = 1
+	url = https://tantrh.com
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	provides = cagebench
+	conflicts = cagebench
+	source_x86_64 = https://github.com/Tantrh/cagebench/releases/download/v0.0.1-r3/cagebench-v0.0.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = b161ea45da631fa28f3bbb9dd3dee76c807687c32af017eeada16fe5c3bcf990
+	source_aarch64 = https://github.com/Tantrh/cagebench/releases/download/v0.0.1-r3/cagebench-v0.0.1-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = 03ebdd3c2edb89d44904ad248a6b6b79b191021babc7b9bbb97a2dceae87f891
+
+pkgname = cagebench-bin

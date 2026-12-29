@@ -1,0 +1,16 @@
+pkgbase = srx-gateway-bin
+	pkgdesc = Pure-Rust blind-streaming inference router for Sharbh
+	pkgver = 0.0.1
+	pkgrel = 1
+	url = https://sharbh.dev
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	provides = srx-gateway
+	conflicts = srx-gateway
+	source_x86_64 = https://github.com/Tantrh/gateway/releases/download/v0.0.1/gateway-v0.0.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = c978f866440c508b749079b3ffc76bc7504077b9434c1d96d9ca4459ca1c90c0
+	source_aarch64 = https://github.com/Tantrh/gateway/releases/download/v0.0.1/gateway-v0.0.1-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = d386d4212fc4f3d3a5123f38317ae427b510c45e4bef4e8df96a037ef70da540
+
+pkgname = srx-gateway-bin

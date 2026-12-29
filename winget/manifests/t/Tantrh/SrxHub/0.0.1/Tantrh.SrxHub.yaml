@@ -1,0 +1,27 @@
+PackageIdentifier: Tantrh.SrxHub
+PackageVersion: 0.0.1
+PackageLocale: en-US
+Publisher: Tantrh
+PackageName: Sharbh Hub
+PackageUrl: https://hub.sharbh.dev
+License: Apache-2.0
+ShortDescription: Static TUF and DSSE signed catalog tool for Sharbh Hub
+Installers:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+      - RelativeFilePath: bin/srx-hub.exe
+        PortableCommandAlias: srx-hub
+    InstallerUrl: https://github.com/Tantrh/hub/releases/download/v0.0.1-r2/hub-v0.0.1-x86_64-pc-windows-msvc.zip
+    InstallerSha256: 81B1FEAAD1A69A48010B96A57BFEF326814273443192D0E7363F19FB73BEAA97
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+      - RelativeFilePath: bin/srx-hub.exe
+        PortableCommandAlias: srx-hub
+    InstallerUrl: https://github.com/Tantrh/hub/releases/download/v0.0.1-r2/hub-v0.0.1-aarch64-pc-windows-msvc.zip
+    InstallerSha256: 9F9AE1B1F4FEC098E54732299ACEDD4950E73B77D2ED2D1E96DC1F42CDA802C0
+ManifestType: singleton
+ManifestVersion: 1.6.0

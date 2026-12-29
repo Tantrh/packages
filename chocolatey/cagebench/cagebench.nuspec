@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>cagebench</id>
+    <version>0.0.1</version>
+    <title>CageBench</title>
+    <authors>Sarvex Jatasra</authors>
+    <owners>Tantrh</owners>
+    <licenseUrl>https://github.com/Tantrh/cagebench/blob/main/LICENSE</licenseUrl>
+    <projectUrl>https://tantrh.com</projectUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <description>Open-source ADE default confinement and MCP boundary benchmark</description>
+    <tags>tantrh rust cli apache-2.0</tags>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

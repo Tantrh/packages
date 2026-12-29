@@ -1,0 +1,16 @@
+pkgbase = prangri-bin
+	pkgdesc = Prangri pure-Rust GUI toolkit, SBC renderer, and C11 ABI headers
+	pkgver = 0.0.1
+	pkgrel = 1
+	url = https://prangri.dev
+	arch = x86_64
+	arch = aarch64
+	license = Apache-2.0
+	provides = prangri
+	conflicts = prangri
+	source_x86_64 = https://github.com/Tantrh/prangri/releases/download/v0.0.1-r3/prangri-v0.0.1-x86_64-unknown-linux-gnu.tar.gz
+	sha256sums_x86_64 = cc02ff2cb84de4e1adf4477dbdbdb2763d666ac0abdb2b4cb74a0e1d4db019a0
+	source_aarch64 = https://github.com/Tantrh/prangri/releases/download/v0.0.1-r3/prangri-v0.0.1-aarch64-unknown-linux-gnu.tar.gz
+	sha256sums_aarch64 = ee28c6b2cbe9ccfaf3cbab8d7a9c283536800ee05d0b1e7fac2722198d678670
+
+pkgname = prangri-bin

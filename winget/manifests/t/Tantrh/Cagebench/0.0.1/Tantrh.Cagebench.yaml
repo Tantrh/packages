@@ -1,0 +1,27 @@
+PackageIdentifier: Tantrh.Cagebench
+PackageVersion: 0.0.1
+PackageLocale: en-US
+Publisher: Tantrh
+PackageName: CageBench
+PackageUrl: https://tantrh.com
+License: Apache-2.0
+ShortDescription: Open-source ADE default confinement and MCP boundary benchmark
+Installers:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+      - RelativeFilePath: bin/cagebench.exe
+        PortableCommandAlias: cagebench
+    InstallerUrl: https://github.com/Tantrh/cagebench/releases/download/v0.0.1-r3/cagebench-v0.0.1-x86_64-pc-windows-msvc.zip
+    InstallerSha256: 98FB28DF64883E96FB2BDFAFFD6EF455A1DE01C4FD1A6A82D615ABA8FAD0601B
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+      - RelativeFilePath: bin/cagebench.exe
+        PortableCommandAlias: cagebench
+    InstallerUrl: https://github.com/Tantrh/cagebench/releases/download/v0.0.1-r3/cagebench-v0.0.1-aarch64-pc-windows-msvc.zip
+    InstallerSha256: 6E305E3154589D3324CD52A674B05BC33A81FF7C59472DB7DB715FC170212FCD
+ManifestType: singleton
+ManifestVersion: 1.6.0

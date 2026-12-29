@@ -1,0 +1,27 @@
+PackageIdentifier: Tantrh.SrxGateway
+PackageVersion: 0.0.1
+PackageLocale: en-US
+Publisher: Tantrh
+PackageName: Sharbh Gateway
+PackageUrl: https://sharbh.dev
+License: Apache-2.0
+ShortDescription: Pure-Rust blind-streaming inference router for Sharbh
+Installers:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+      - RelativeFilePath: bin/srx-gateway.exe
+        PortableCommandAlias: srx-gateway
+    InstallerUrl: https://github.com/Tantrh/gateway/releases/download/v0.0.1/gateway-v0.0.1-x86_64-pc-windows-msvc.zip
+    InstallerSha256: C2FC465B34FDB0A6053312643852DA591EA6390FE0C8CCEE8AAD6D5E4F2D3DFD
+  - Architecture: arm64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+      - RelativeFilePath: bin/srx-gateway.exe
+        PortableCommandAlias: srx-gateway
+    InstallerUrl: https://github.com/Tantrh/gateway/releases/download/v0.0.1/gateway-v0.0.1-aarch64-pc-windows-msvc.zip
+    InstallerSha256: 9A89B1D9672CD75A89F1132B31B5EAE4751717C01504150A3E2E008D674E9BA6
+ManifestType: singleton
+ManifestVersion: 1.6.0

@@ -1,0 +1,21 @@
+# Maintainer: Sarvex Jatasra <sarvex.jatasra@gmail.com>
+pkgname=mandrh-bin
+pkgver=0.0.1
+_ver=0.0.1
+pkgrel=1
+pkgdesc="Mandrh capability-isolated Agentic Operating System lifecycle CLI"
+arch=('x86_64' 'aarch64')
+url="https://mandrh.dev"
+license=('Apache-2.0')
+provides=('mandrh')
+conflicts=('mandrh')
+source_x86_64=("https://github.com/Tantrh/mandrh/releases/download/v0.0.1-r1/mandrh-v0.0.1-x86_64-unknown-linux-gnu.tar.gz")
+source_aarch64=("https://github.com/Tantrh/mandrh/releases/download/v0.0.1-r1/mandrh-v0.0.1-aarch64-unknown-linux-gnu.tar.gz")
+sha256sums_x86_64=('8b84a6d6f89e3503a3a849f2b14367950f70e0d6fb26a24d3701fd5314a4843a')
+sha256sums_aarch64=('f8f15507d888f67d44f188ba4e4154ace411d477562b32fa5320aea4365cccee')
+
+package() {
+  install -Dm755 "$srcdir/bin/mn" "$pkgdir/usr/bin/mn"
+  install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 "$srcdir/NOTICE" "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
+}
